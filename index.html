@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BillKit: billing software you customise yourself</title>
+<style>body{margin:0;font:17px/1.6 "Segoe UI",system-ui,sans-serif;background:#fffdf5;color:#1d1b3a}header{background:#3b28cc;color:#fff;padding:48px 20px;text-align:center}h1{font-size:clamp(30px,6vw,52px);line-height:1.1;margin:0}.btn{display:inline-block;background:#ffd23f;color:#1d1b3a;padding:12px 22px;border-radius:30px;font-weight:700;text-decoration:none}main{max-width:720px;margin:auto;padding:20px}progress{width:100%;height:16px;accent-color:#12b886;position:sticky;top:0}details{margin:12px 0;border-radius:14px;padding:12px 18px;background:var(--b)}summary{font-weight:700;cursor:pointer}pre{background:#1d1b3a;color:#fff;padding:12px;border-radius:8px;overflow:auto}</style></head><body>
+<header><h1>Make your own billing software</h1><p>Your shop name, colours, GST and products. Free, works offline, backs up to your own Firebase.</p><a class="btn" id="dl" href="#guide">Download for Windows</a></header>
+<main id="guide"><h2>Setup guide</h2><p>Tick each step as you finish it.</p><progress id="bar" value="0" max="7"></progress>
+<details open style="--b:#ffe3e3"><summary>1. Open the app</summary><p>Run the downloaded BillKit .exe. If Windows shows a blue warning, choose More info, then Run anyway. This happens because the app is not code-signed, so only do it for a file from this project.</p><label><input type="checkbox"> Done</label></details>
+<details style="--b:#fff3bf"><summary>2. Make it yours</summary><p>In Settings, enter your shop details, GST %, theme colour and paper size. Add items in Products. You can bill now; the next steps add cloud backup.</p><label><input type="checkbox"> Done</label></details>
+<details style="--b:#d3f9d8"><summary>3. Create a Firebase project</summary><p>Go to <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a>, sign in with Google and create a project. The free Spark plan is enough to start.</p><label><input type="checkbox"> Done</label></details>
+<details style="--b:#c5f6fa"><summary>4. Add a web app</summary><p>In Project settings, add a Web app (the &lt;/&gt; icon) and copy the <code>firebaseConfig</code> block.</p><label><input type="checkbox"> Done</label></details>
+<details style="--b:#dbe4ff"><summary>5. Turn on login</summary><p>In Authentication, enable Email/Password, then add a user with your email and a strong password.</p><label><input type="checkbox"> Done</label></details>
+<details style="--b:#e5dbff"><summary>6. Create and protect the database</summary><p>Create a Firestore database in production mode (Mumbai is asia-south1). In Rules, paste this and publish:</p><pre id="rules">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /shops/{uid}/{document=**} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+    }
+  }
+}</pre><button id="copy">Copy rules</button><p><label><input type="checkbox"> Done</label></p></details>
+<details style="--b:#ffdeeb"><summary>7. Connect the app</summary><p>In Settings, paste the config, type the email and password from step 5 and press Connect. The top bar should say “Cloud backup on”.</p><label><input type="checkbox"> Done</label></details>
+</main><script>
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+let saved=[];try{saved=JSON.parse(localStorage.getItem('steps'))||[]}catch(e){}
+const update=()=>{bar.value=boxes.filter(b=>b.checked).length;try{localStorage.setItem('steps',JSON.stringify(boxes.map(b=>b.checked)))}catch(e){}};
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.onchange=update});update();
+copy.onclick=()=>navigator.clipboard.writeText(rules.textContent).then(()=>copy.textContent='Copied');
+if(location.hostname.endsWith('.github.io'))dl.href=`https://github.com/${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}/releases/latest`;
+</script></body></html>

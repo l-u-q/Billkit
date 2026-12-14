@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>BillKit</title><link rel="stylesheet" href="style.css"></head><body>
+<nav><b id="brand">BillKit</b><button data-tab="bill">New bill</button><button data-tab="items">Products</button><button data-tab="history">History</button><button data-tab="settings">Settings</button><button id="help">Setup guide</button><span id="status">Saved on this computer</span></nav>
+<section id="bill">
+<div class="row"><input id="cust" placeholder="Customer name"><input id="phone" placeholder="Phone"></div>
+<div class="row"><select id="pick"></select><input id="qty" type="number" min="0.01" step="any" value="1"><button id="add">Add item</button></div>
+<div id="paper"><div id="head"></div><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th><th class="noprint"></th></tr></thead><tbody id="lines"></tbody></table><div id="totals"></div><p id="foot"></p></div>
+<div class="row"><label>Discount <input id="disc" type="number" min="0" value="0"></label><button id="save">Save and print</button><button id="clear">Clear bill</button></div>
+</section>
+<section id="items"><div class="row"><input id="pname" placeholder="Product name"><input id="price" type="number" min="0" step="any" placeholder="Price"><button id="addp">Add product</button></div><table><tbody id="plist"></tbody></table></section>
+<section id="history"><table><tbody id="hlist"></tbody></table></section>
+<section id="settings"><h3>Your shop</h3><div class="grid">
+<label>Shop name<input data-s="name"></label><label>Address<input data-s="address"></label>
+<label>Phone<input data-s="phone"></label><label>GSTIN<input data-s="gstin"></label>
+<label>Currency symbol<input data-s="currency"></label><label>GST % (0 for none)<input data-s="tax" type="number" min="0"></label>
+<label>Bill number prefix<input data-s="prefix"></label><label>Footer message<input data-s="footer"></label>
+<label>Theme colour<input data-s="color" type="color"></label><label>Paper<select data-s="paper"><option value="a4">A4</option><option value="thermal">80 mm thermal</option></select></label></div>
+<h3>Cloud backup (optional)</h3><label>Paste your firebaseConfig<textarea id="config" rows="7"></textarea></label>
+<div class="row"><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><button id="login">Connect</button></div></section>
+<script src="node_modules/firebase/firebase-app-compat.js"></script>
+<script src="node_modules/firebase/firebase-auth-compat.js"></script>
+<script src="node_modules/firebase/firebase-firestore-compat.js"></script>
+<script src="app.js"></script></body></html>

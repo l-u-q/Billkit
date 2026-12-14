@@ -1,0 +1,16 @@
+{
+  "name": "billkit",
+  "version": "1.0.0",
+  "description": "Customizable billing software for small businesses",
+  "author": "Your Name",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win portable --publish never" },
+  "dependencies": { "firebase": "13.5.0" },
+  "devDependencies": { "electron": "45.7.0", "electron-builder": "26.18.0" },
+  "build": {
+    "appId": "com.example.billkit",
+    "productName": "BillKit",
+    "files": ["main.js", "app.html", "app.js", "style.css", "index.html"],
+    "win": { "target": "portable" }
+  }
+}
