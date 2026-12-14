@@ -1,35 +1,22 @@
 name: Build EXE
-
 on: workflow_dispatch
-
 permissions:
-
-contents: write
-
+  contents: write
 jobs:
-
-build:
-
-runs-on: windows-latest
-
-steps:
-
-uses: actions/checkout@v4
-
-uses: actions/setup-node@v4
-
-with: { node-version: 22}
-
-run: npm install
-
-- run: npm run dist
-
-run: gh release create "v1.0.${{ github.run_number }}"
-
-(Get-ChildItem dist/*.exe).FullName --title "BillKit" --notes "Windo
-
-download"
-
-env: {GH_TOKEN: "${{ github.token }}" }
-
-copy paste thsis code and click commit 14:30
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm install
+      - name: Build EXE
+        run: npm run dist
+      - name: Create release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" dist/*.exe --title "BillKit" --notes "Windows download"
