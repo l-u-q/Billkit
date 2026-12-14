@@ -1,14 +1,20 @@
 <!doctype html><html><head><meta charset="utf-8"><title>BillKit</title><link rel="stylesheet" href="style.css"></head><body>
-<nav><b id="brand">BillKit</b><button data-tab="bill">New bill</button><button data-tab="items">Products</button><button data-tab="history">History</button><button data-tab="settings">Settings</button><button id="help">Setup guide</button><span id="status">Saved on this computer</span></nav>
-<section id="bill">
+<aside><b id="brand">BillKit</b><button data-tab="bill">🧾 New bill</button><button data-tab="items">📦 Products</button><button data-tab="history">📚 History</button><button data-tab="settings">⚙️ Settings</button><button id="redo">✨ Run setup again</button><button id="help">❓ Help</button><span id="status">Saved on this computer</span></aside>
+<div id="wizard" hidden><div class="card">
+<div class="step"><h2>👋 Welcome to BillKit</h2><p>Let's set up billing for your shop. It takes about a minute.</p><label>What is your shop name?<input data-w="name"></label><label>Address<input data-w="address"></label><label>Phone<input data-w="phone"></label></div>
+<div class="step"><h2>What kind of business is it?</h2><div class="types" id="types"></div></div>
+<div class="step"><h2>What should your bills have?</h2><div class="grid"><label>Charge GST?<select data-w="gst"><option value="yes">Yes</option><option value="no">No</option></select></label><label>GST %<input data-w="tax" type="number" min="0"></label><label>GSTIN<input data-w="gstin"></label><label>Discounts?<select data-w="discount"><option value="yes">Yes</option><option value="no">No</option></select></label><label>Customer name and phone?<select data-w="customer"><option value="yes">Yes</option><option value="no">No</option></select></label><label>Payment mode (Cash/UPI/Card)?<select data-w="pay"><option value="yes">Yes</option><option value="no">No</option></select></label><label>Extra detail per item (blank for none)<input data-w="extra"></label></div></div>
+<div class="step"><h2>Choose the look</h2><label>Theme colour<input data-w="color" type="color"></label><label>Printer paper<select data-w="paper"><option value="a4">A4</option><option value="thermal">80 mm thermal</option></select></label><label>Message at the bottom of bills<input data-w="footer"></label><p>Next: add your products, then open New bill, add items and press Save and print.</p></div>
+<div class="row"><button id="back">Back</button><button id="next">Next</button></div></div></div>
+<section id="bill"><h1>New bill</h1>
 <div class="row"><input id="cust" placeholder="Customer name"><input id="phone" placeholder="Phone"></div>
-<div class="row"><select id="pick"></select><input id="qty" type="number" min="0.01" step="any" value="1"><button id="add">Add item</button></div>
+<div class="row"><select id="pick"></select><input id="qty" type="number" min="0.01" step="any" value="1"><input id="note"><select id="mode"><option>Cash</option><option>UPI</option><option>Card</option></select><button id="add">Add item</button></div>
 <div id="paper"><div id="head"></div><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th><th class="noprint"></th></tr></thead><tbody id="lines"></tbody></table><div id="totals"></div><p id="foot"></p></div>
-<div class="row"><label>Discount <input id="disc" type="number" min="0" value="0"></label><button id="save">Save and print</button><button id="clear">Clear bill</button></div>
+<div class="row"><label id="discbox">Discount <input id="disc" type="number" min="0" value="0"></label><button id="save">Save and print</button><button id="clear">Clear bill</button></div>
 </section>
-<section id="items"><div class="row"><input id="pname" placeholder="Product name"><input id="price" type="number" min="0" step="any" placeholder="Price"><button id="addp">Add product</button></div><table><tbody id="plist"></tbody></table></section>
-<section id="history"><table><tbody id="hlist"></tbody></table></section>
-<section id="settings"><h3>Your shop</h3><div class="grid">
+<section id="items"><h1>Products</h1><div class="row"><input id="pname" placeholder="Product name"><input id="price" type="number" min="0" step="any" placeholder="Price"><button id="addp">Add product</button></div><table><tbody id="plist"></tbody></table></section>
+<section id="history"><h1>Bill history</h1><table><tbody id="hlist"></tbody></table></section>
+<section id="settings"><h1>Settings</h1><h3>Your shop</h3><div class="grid">
 <label>Shop name<input data-s="name"></label><label>Address<input data-s="address"></label>
 <label>Phone<input data-s="phone"></label><label>GSTIN<input data-s="gstin"></label>
 <label>Currency symbol<input data-s="currency"></label><label>GST % (0 for none)<input data-s="tax" type="number" min="0"></label>

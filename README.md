@@ -1,14 +1,13 @@
 # BillKit
-Customisable billing software for small businesses (Electron + optional Firebase).
+Free billing software for small shops, for Windows.
 
-## Publish it
-1. Upload all these files to a public GitHub repository.
-2. Add file > Create new file, name it `.github/workflows/build.yml`, paste in the contents of `build.yml`.
-3. Actions > Build EXE > Run workflow. The .exe appears under Releases.
-4. Settings > Pages > Deploy from a branch > main, / (root).
+## Install
+1. Open this repository's **Releases** page and download the newest `.exe`.
+2. Double-click it. If Windows shows a blue warning, choose **More info > Run anyway**.
 
-## Run on your own computer
-Install Node.js LTS, then `npm install`, `npm start`. Build the .exe on Windows with `npm run dist` (output in `dist/`).
+## Start billing
+1. Answer the welcome questions: shop name, business type and what your bills need.
+2. Add your items in **Products**.
+3. In **New bill**, add items and press **Save and print**.
 
-## Limits
-Windows only. Each computer numbers its own bills, so give each a different prefix. Product and setting changes are not merged between computers.
+Change anything later in **Settings** or with **Run setup again**. For optional cloud backup, press **Help** and follow steps 3 to 7.
